@@ -1,0 +1,641 @@
+:root {
+  --fl-red: rgba(239, 68, 68, 0.18);
+  --fl-orange: rgba(249, 115, 22, 0.18);
+  --fl-green: rgba(34, 197, 94, 0.16);
+  --fl-gray: rgba(148, 163, 184, 0.2);
+}
+
+/* 高亮不改变布局：不使用 padding/border，改用 text-decoration */
+mark.fl-mark {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+mark.fl-mark.fl-red {
+  background: var(--fl-red);
+  text-decoration-style: wavy;
+  text-decoration-color: #dc2626;
+}
+
+mark.fl-mark.fl-orange {
+  background: var(--fl-orange);
+  text-decoration-style: dotted;
+  text-decoration-color: #ea580c;
+}
+
+mark.fl-mark.fl-green {
+  background: var(--fl-green);
+  text-decoration-style: solid;
+  text-decoration-color: #16a34a;
+}
+
+mark.fl-mark.fl-gray {
+  background: var(--fl-gray);
+  text-decoration-style: dashed;
+  text-decoration-color: #64748b;
+}
+
+mark.fl-mark:hover {
+  outline: 1px dotted currentColor;
+}
+
+/* 选中/打开弹窗时只叠加描边与淡色遮罩，保持文字原色，
+   避免浅色背景盖住深色模式的白字导致看不清 */
+mark.fl-mark[aria-current="true"] {
+  background-image: linear-gradient(rgba(37, 99, 235, 0.16), rgba(37, 99, 235, 0.16));
+  color: inherit;
+  outline: 2px solid #2563eb;
+  outline-offset: -1px;
+}
+
+/* 浏览器选区默认会盖住高亮背景；统一改用半透明蓝，保证选中的原文仍能读清 */
+mark.fl-mark::selection {
+  background: rgba(37, 99, 235, 0.4);
+  color: inherit;
+}
+
+#freshlens-panel {
+  all: initial;
+  box-sizing: border-box;
+  position: fixed;
+  top: 72px;
+  right: 20px;
+  width: 380px;
+  max-height: 82vh;
+  overflow-y: auto;
+  display: none;
+  z-index: 2147483646;
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(15, 23, 42, 0.2);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+#freshlens-panel.fl-open {
+  display: block;
+}
+
+.fl-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+  border-radius: 14px 14px 0 0;
+}
+
+.fl-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.fl-badge.fl-red {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.fl-badge.fl-orange {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.fl-badge.fl-green {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.fl-badge.fl-gray {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.fl-conf {
+  margin-left: auto;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.fl-close {
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+  color: #94a3b8;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.fl-body {
+  padding: 12px 14px 14px;
+}
+
+.fl-summary {
+  margin: 0 0 10px;
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 13px;
+}
+
+.fl-hint {
+  margin: -4px 0 10px;
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.fl-keyinfo {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border-left: 5px solid #94a3b8;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.fl-keyinfo-red {
+  border-left-color: #dc2626;
+  background: #fef2f2;
+}
+
+.fl-keyinfo-green {
+  border-left-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.fl-keyinfo-orange {
+  border-left-color: #ea580c;
+  background: #fff7ed;
+}
+
+.fl-keyinfo-gray {
+  border-left-color: #64748b;
+  background: #f8fafc;
+}
+
+.fl-keyinfo-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #64748b;
+  margin-bottom: 5px;
+}
+
+/* 来源里的事件摘要（施工/封闭/停运等），直接写清时间与动作，省去用户翻长文 */
+.fl-event {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fef3c7;
+  border-left: 4px solid #d97706;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.fl-keyinfo-text {
+  font-size: 14px;
+  line-height: 1.65;
+  font-weight: 600;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.fl-keyinfo-text em {
+  font-style: normal;
+  color: #b91c1c;
+  background: #fee2e2;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.fl-keyinfo-green .fl-keyinfo-text em {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.fl-keyinfo-orange .fl-keyinfo-text em {
+  color: #c2410c;
+  background: #ffedd5;
+}
+
+.fl-keyinfo-gray .fl-keyinfo-text em {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.fl-keyinfo-meta {
+  margin-top: 7px;
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.fl-keyinfo-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.fl-source-fallback {
+  display: block;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #2563eb;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.fl-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.fl-fact {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 4px 8px;
+  color: #334155;
+  background: #fff;
+  cursor: pointer;
+}
+
+.fl-fact[aria-pressed="true"] {
+  color: #1e40af;
+  background: #dbeafe;
+  border-color: #60a5fa;
+}
+
+.fl-source-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 10px;
+}
+
+.fl-source-count {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.fl-source-actions .fl-source-fallback {
+  margin: 0;
+}
+
+.fl-source-link:focus,
+.fl-manual a:focus {
+  scroll-margin-top: 64px;
+}
+
+.fl-section {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+  font-size: 12px;
+  margin: 2px 0 8px;
+}
+
+.fl-count {
+  background: #eef2ff;
+  color: #4338ca;
+  border-radius: 999px;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fl-sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fl-source {
+  border: 1px solid #eef2f7;
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.fl-source.fl-hidden {
+  display: none;
+}
+
+.fl-source-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.fl-tag {
+  font-size: 11px;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fl-tag-official {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.fl-tag-measurement {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.fl-tag-search {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.fl-domain {
+  color: #94a3b8;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fl-source-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fl-source-snippet {
+  font-size: 12px;
+  color: #64748b;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fl-source-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.fl-more {
+  width: 100%;
+  padding: 6px 0;
+  border: 1px dashed #cbd5e1;
+  background: #ffffff;
+  border-radius: 8px;
+  color: #475569;
+  font-size: 12px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.fl-query {
+  margin: 0 0 10px;
+  padding: 6px 8px;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 11px;
+  color: #64748b;
+  word-break: break-all;
+}
+
+.fl-query code {
+  font-family: ui-monospace, Consolas, monospace;
+  color: #334155;
+}
+
+.fl-manual {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 2px 0 12px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.fl-manual a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.fl-filtered-note {
+  margin: 2px 0 10px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.fl-recheck {
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 12px;
+}
+
+.fl-correction {
+  width: 100%;
+  min-height: 60px;
+  box-sizing: border-box;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 12px;
+  resize: vertical;
+  font-family: inherit;
+  color: #1f2937;
+  background: #ffffff;
+}
+
+.fl-submit {
+  margin-top: 8px;
+  width: 100%;
+  padding: 8px 0;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.fl-head .fl-close {
+  margin-left: auto;
+}
+
+.fl-conclusion {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.fl-conclusion-red { color: #b91c1c; }
+.fl-conclusion-orange { color: #c2410c; }
+.fl-conclusion-green { color: #15803d; }
+.fl-conclusion-gray { color: #475569; }
+
+.fl-details {
+  margin: 0 0 12px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.fl-details summary {
+  cursor: pointer;
+}
+
+.fl-details code {
+  font-family: ui-monospace, Consolas, monospace;
+  color: #334155;
+  word-break: break-all;
+}
+
+.fl-correction-help {
+  margin: 12px 0 6px;
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.fl-submitted {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 12px;
+}
+
+.fl-original {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.fl-card-label {
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.fl-original-text {
+  font-size: 13px;
+  color: #0f172a;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.fl-original-text em,
+.fl-keyinfo-text em {
+  font-style: normal;
+  font-weight: 700;
+  color: #b45309;
+  background: #fef3c7;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.fl-compare {
+  margin: -2px 0 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.fl-compare-ok {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.fl-compare-warn {
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.fl-correction-box {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.fl-correction-box summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.fl-correction-box[open] summary {
+  margin-bottom: 8px;
+}
+#freshlens-selection-review {
+  position: fixed;
+  right: 24px;
+  bottom: 84px;
+  z-index: 2147483647;
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #1d4ed8;
+  color: #fff;
+  font: 600 14px/1.4 system-ui, sans-serif;
+  box-shadow: 0 3px 12px #0f172a40;
+  cursor: pointer;
+}
+
+#freshlens-selection-review:disabled {
+  cursor: wait;
+}

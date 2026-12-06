@@ -1,0 +1,23 @@
+# Dependencies and generated outputs
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+.freshlens/
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Local data and diagnostics
+.local-qa/
+verdicts.json
+*.log
+npm-debug.log*
+Thumbs.db
+.DS_Store

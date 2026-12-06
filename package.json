@@ -1,0 +1,23 @@
+{
+  "name": "freshlens",
+  "version": "0.8.18",
+  "private": true,
+  "type": "module",
+  "description": "时效镜 FreshLens - 内容时效性标注插件",
+  "scripts": {
+    "start": "node dist/server/server.js",
+    "connect:zhihu": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/connect-zhihu.ps1",
+    "connect:deepseek": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/connect-deepseek.ps1",
+    "connect:bocha": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/connect-bocha.ps1",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "build:server": "tsc -p tsconfig.build.json",
+    "build": "npm run build:server"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.10.2",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2"
+  }
+}

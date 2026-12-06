@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "时效镜 FreshLens",
+  "version": "0.8.18",
+  "description": "标注页面信息的时效性：红色已失效、橙色部分失效、灰色无法核验，绿色默认隐藏。",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "http://localhost:8787/*",
+    "http://127.0.0.1:8787/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": [
+        "https://www.bilibili.com/*", "https://bilibili.com/*",
+        "http://localhost/demo", "http://127.0.0.1/demo"
+      ],
+      "js": ["content/content-script.js"],
+      "css": ["content/styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "时效镜 FreshLens"
+  }
+}
